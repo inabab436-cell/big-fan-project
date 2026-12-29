@@ -166,7 +166,7 @@ function ChatScreen() {
         now={now}
         reported={chat.reported}
         shared={t.bothLove(name)}
-        findTo={favorite ? "/waiting" : "/pick"}
+        findTo={favorite ? "/twin" : "/pick"}
         onRename={() => setNaming(true)}
         onReport={() => {
           reportChat(chatId).then(

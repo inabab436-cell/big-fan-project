@@ -10,7 +10,7 @@ export function FindFanLink({ className, full = false }: { className?: string; f
   const { t } = useT();
   return (
     <Link
-      to={favorite ? "/waiting" : "/pick"}
+      to={favorite ? "/twin" : "/pick"}
       aria-label={t.findFan}
       className={cn(
         "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-tint px-3 text-xs font-bold text-primary transition active:scale-[0.97] active:bg-accent",

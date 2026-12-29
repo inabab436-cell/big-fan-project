@@ -50,7 +50,7 @@ export function ChatHeader({
   /** What both fans love, shown on the badge under the picture. */
   shared: string;
   /** Where "find a fan" leads. */
-  findTo: "/waiting" | "/pick";
+  findTo: "/twin" | "/pick";
   /** Opens the sheet where this fan names the other one. */
   onRename: () => void;
   onReport: () => void;

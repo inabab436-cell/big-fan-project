@@ -95,7 +95,7 @@ function Pick() {
             ) : null}
           </p>
           {favorite ? (
-            <Link to="/waiting" className={primaryButton}>
+            <Link to="/twin" className={primaryButton}>
               {t.findFan}
             </Link>
           ) : (

@@ -16,8 +16,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChatsRouteImport } from './routes/chats'
 import { Route as PickRouteImport } from './routes/pick'
 import { Route as SaveRouteImport } from './routes/save'
+import { Route as TwinRouteImport } from './routes/twin'
 import { Route as WaitingRouteImport } from './routes/waiting'
 import { Route as ChatChatIdRouteImport } from './routes/chat.$chatId'
+import { Route as TwinResultRouteImport } from './routes/twin.result'
 import { Route as ApiFanlySessionRouteImport } from './routes/api/fanly/session'
 
 const IndexRoute = IndexRouteImport.update({
@@ -55,6 +57,11 @@ const SaveRoute = SaveRouteImport.update({
   path: '/save',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TwinRoute = TwinRouteImport.update({
+  id: '/twin',
+  path: '/twin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WaitingRoute = WaitingRouteImport.update({
   id: '/waiting',
   path: '/waiting',
@@ -64,6 +71,11 @@ const ChatChatIdRoute = ChatChatIdRouteImport.update({
   id: '/chat/$chatId',
   path: '/chat/$chatId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const TwinResultRoute = TwinResultRouteImport.update({
+  id: '/result',
+  path: '/result',
+  getParentRoute: () => TwinRoute,
 } as any)
 const ApiFanlySessionRoute = ApiFanlySessionRouteImport.update({
   id: '/api/fanly/session',
@@ -79,8 +91,10 @@ export interface FileRoutesByFullPath {
   '/chats': typeof ChatsRoute
   '/pick': typeof PickRoute
   '/save': typeof SaveRoute
+  '/twin': typeof TwinRouteWithChildren
   '/waiting': typeof WaitingRoute
   '/chat/$chatId': typeof ChatChatIdRoute
+  '/twin/result': typeof TwinResultRoute
   '/api/fanly/session': typeof ApiFanlySessionRoute
 }
 export interface FileRoutesByTo {
@@ -91,8 +105,10 @@ export interface FileRoutesByTo {
   '/chats': typeof ChatsRoute
   '/pick': typeof PickRoute
   '/save': typeof SaveRoute
+  '/twin': typeof TwinRouteWithChildren
   '/waiting': typeof WaitingRoute
   '/chat/$chatId': typeof ChatChatIdRoute
+  '/twin/result': typeof TwinResultRoute
   '/api/fanly/session': typeof ApiFanlySessionRoute
 }
 export interface FileRoutesById {
@@ -104,8 +120,10 @@ export interface FileRoutesById {
   '/chats': typeof ChatsRoute
   '/pick': typeof PickRoute
   '/save': typeof SaveRoute
+  '/twin': typeof TwinRouteWithChildren
   '/waiting': typeof WaitingRoute
   '/chat/$chatId': typeof ChatChatIdRoute
+  '/twin/result': typeof TwinResultRoute
   '/api/fanly/session': typeof ApiFanlySessionRoute
 }
 export interface FileRouteTypes {
@@ -118,8 +136,10 @@ export interface FileRouteTypes {
     | '/chats'
     | '/pick'
     | '/save'
+    | '/twin'
     | '/waiting'
     | '/chat/$chatId'
+    | '/twin/result'
     | '/api/fanly/session'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -130,8 +150,10 @@ export interface FileRouteTypes {
     | '/chats'
     | '/pick'
     | '/save'
+    | '/twin'
     | '/waiting'
     | '/chat/$chatId'
+    | '/twin/result'
     | '/api/fanly/session'
   id:
     | '__root__'
@@ -142,8 +164,10 @@ export interface FileRouteTypes {
     | '/chats'
     | '/pick'
     | '/save'
+    | '/twin'
     | '/waiting'
     | '/chat/$chatId'
+    | '/twin/result'
     | '/api/fanly/session'
   fileRoutesById: FileRoutesById
 }
@@ -155,6 +179,7 @@ export interface RootRouteChildren {
   ChatsRoute: typeof ChatsRoute
   PickRoute: typeof PickRoute
   SaveRoute: typeof SaveRoute
+  TwinRoute: typeof TwinRouteWithChildren
   WaitingRoute: typeof WaitingRoute
   ChatChatIdRoute: typeof ChatChatIdRoute
   ApiFanlySessionRoute: typeof ApiFanlySessionRoute
@@ -211,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SaveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/twin': {
+      id: '/twin'
+      path: '/twin'
+      fullPath: '/twin'
+      preLoaderRoute: typeof TwinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/waiting': {
       id: '/waiting'
       path: '/waiting'
@@ -225,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatChatIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/twin/result': {
+      id: '/twin/result'
+      path: '/result'
+      fullPath: '/twin/result'
+      preLoaderRoute: typeof TwinResultRouteImport
+      parentRoute: typeof TwinRoute
+    }
     '/api/fanly/session': {
       id: '/api/fanly/session'
       path: '/api/fanly/session'
@@ -235,6 +274,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface TwinRouteChildren {
+  TwinResultRoute: typeof TwinResultRoute
+}
+
+const TwinRouteChildren: TwinRouteChildren = {
+  TwinResultRoute: TwinResultRoute,
+}
+
+const TwinRouteWithChildren = TwinRoute._addFileChildren(TwinRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
@@ -243,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatsRoute: ChatsRoute,
   PickRoute: PickRoute,
   SaveRoute: SaveRoute,
+  TwinRoute: TwinRouteWithChildren,
   WaitingRoute: WaitingRoute,
   ChatChatIdRoute: ChatChatIdRoute,
   ApiFanlySessionRoute: ApiFanlySessionRoute,

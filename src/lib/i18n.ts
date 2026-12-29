@@ -1,6 +1,7 @@
 // Interface language: formal Arabic by default, English on request.
 import { useSyncExternalStore } from "react";
 import type { Artist } from "./artists";
+import { twinAr, twinEn } from "./twin-i18n";
 
 export type Lang = "ar" | "en";
 
@@ -128,6 +129,7 @@ const ar = {
   sendError: "تعذّر إرسال الرسالة",
   matchError: "تعذّر البحث الآن. حاول بعد قليل.",
   actionError: "حدث خطأ. حاول مرة أخرى.",
+  twin: twinAr,
   admin: {
     title: "لوحة الإدارة",
     email: "البريد الإلكتروني",
@@ -317,6 +319,7 @@ const en: Strings = {
   sendError: "The message could not be sent",
   matchError: "We cannot search right now. Try again shortly.",
   actionError: "Something went wrong. Try again.",
+  twin: twinEn,
   admin: {
     title: "Admin panel",
     email: "Email",

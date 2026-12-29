@@ -30,6 +30,8 @@ import {
   type ChatRow,
   type MessageRow,
 } from "./fanly-rows";
+import { submitTwinFn, twinResultFn } from "./fanly-twin.functions";
+import type { TwinResult } from "./twin";
 import { forgetSession, getSupabase, keepSession } from "./supabase-browser";
 import { DEMO_CHAT_ID, buildDemoChat, demoMessage, isDemoChat, isDemoMessage } from "./demo-chat";
 import { strings } from "./i18n";
@@ -592,6 +594,27 @@ export async function findMatch(artistIds: string[]): Promise<string | null> {
   }
   if (chatId) await loadChats();
   return chatId;
+}
+
+export async function submitTwin(artistId: string, answers: readonly number[]): Promise<TwinResult> {
+  await ensureSession();
+  try {
+    const result = await submitTwinFn({ data: { artistId, answers: [...answers] } });
+    if (result.chatId) await loadChats();
+    return result;
+  } catch {
+    throw new Error("twin_failed");
+  }
+}
+
+/** Reads the saved result again after a reload or when a previously unmatched fan returns. */
+export async function loadTwinResult(): Promise<TwinResult | null> {
+  await ensureSession();
+  try {
+    return await twinResultFn();
+  } catch {
+    throw new Error("twin_failed");
+  }
 }
 
 export async function cancelMatch(): Promise<void> {
